@@ -14,28 +14,25 @@
   <title>Zhengzhin — Kho IPA cho iPhone và iPad</title>
   <link rel="canonical" href="https://zhengzhin07.github.io/zhengzhin/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=terms-disclosure">
   <script defer src="assets/catalog.js"></script>
   <script defer src="assets/guides.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/site.js?v=terms-disclosure"></script>
   <script defer src="assets/assistant.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#library">Đến kho ứng dụng</a>
-  <aside class="notice-bar" aria-label="Thông tin nhanh">
-    <div class="shell notice-inner">
-      <span id="notice-default">Bạn mới dùng IPA? <a href="#guides">Xem hướng dẫn cài đặt <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span>
-      <span id="urgent" hidden></span>
-    </div>
+  <aside class="notice-bar" id="urgent" aria-label="Thông báo nhanh" hidden>
+    <p class="shell notice-inner" id="urgent-text"></p>
   </aside>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="brand" href="#home" aria-label="Zhengzhin, trang chủ"><span class="wordmark" aria-hidden="true">Z</span><span>Zhengzhin</span></a>
+      <a class="brand" href="#home" aria-label="Zhengzhin, trang chủ"><img class="brand-avatar" src="assets/brand-avatar.webp" alt="" width="32" height="32"><span>Zhengzhin</span></a>
       <nav class="site-nav" aria-label="Điều hướng chính">
         <a href="#library">Thư viện</a>
         <a href="#tien-ich">Tiện ích iOS</a>
-        <a href="#guides">Hướng dẫn</a>
-        <a href="#faq">Hỏi đáp</a>
+
+        <a href="#terms">Điều khoản sử dụng</a>
         <a href="about.html">Giới thiệu</a>
       </nav>
       <div class="header-tools">
@@ -64,8 +61,8 @@
       <nav id="menu-panel" class="popover menu-panel" aria-label="Điều hướng trên điện thoại" hidden>
         <a href="#library">Thư viện <span aria-hidden="true"><svg aria-hidden="true"><use href="#i-up-right"/></svg></span></a>
         <a href="#tien-ich">Tiện ích iOS <span aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
-        <a href="#guides">Hướng dẫn <span aria-hidden="true"><svg aria-hidden="true"><use href="#i-up-right"/></svg></span></a>
-        <a href="#faq">Hỏi đáp <span aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+
+        <a href="#terms">Điều khoản sử dụng <span aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
         <a href="#hub">Thông báo <span aria-hidden="true"><svg aria-hidden="true"><use href="#i-up-right"/></svg></span></a>
         <a href="about.html">Giới thiệu <span aria-hidden="true"><svg aria-hidden="true"><use href="#i-up-right"/></svg></span></a>
       </nav>
@@ -76,11 +73,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-copy">
         <h1 id="hero-title">Kho ứng dụng IPA <span>cho iPhone và iPad</span></h1>
-        <p class="hero-description">Tìm ứng dụng, công cụ và hình nền. Tra UDID, mở công cụ ký hoặc xem hướng dẫn cài đặt từ cùng một trang.</p>
+        <p class="hero-description">Tìm ứng dụng, trò chơi, công cụ và hình nền cho iOS. Tra UDID và truy cập công cụ ký IPA từ cùng một trang.</p>
         <div class="button-row">
-          <a class="button button-primary" href="#library">Mở thư viện <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="button button-outline" href="#guides">Cách cài IPA</a>
-        </div>
+          <a class="button button-primary" id="open-library" href="#library" aria-controls="library">Mở thư viện <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        <noscript><p>Bật JavaScript để xem và lọc danh sách tải xuống.</p></noscript>
         <dl class="library-stats" aria-label="Thống kê thư viện" hidden>
           <div><dt>Tệp trong kho</dt><dd id="catalog-total"></dd></div>
           <div><dt>Ứng dụng IPA</dt><dd id="catalog-ipa-total"></dd></div>
@@ -101,7 +98,7 @@
       </a>
     </section>
 
-    <section class="catalog-section" id="library" aria-labelledby="library-title" tabindex="-1">
+    <section class="catalog-section" id="library" aria-labelledby="library-title" tabindex="-1" hidden>
       <div class="shell">
         <div class="section-heading catalog-heading">
           <div><h2 id="library-title">Thư viện tải xuống</h2><p>Duyệt theo danh mục, xem phiên bản và tải tệp bạn cần.</p></div>
@@ -134,22 +131,12 @@
               <div id="app-grid" class="app-grid"></div>
             </div>
             <div id="empty-state" class="empty-state" hidden><h3 id="empty-title"></h3><p id="empty-copy"></p></div>
-            <noscript><p>Bật JavaScript để xem và lọc danh sách tải xuống.</p></noscript>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="shell guides-section" id="guides" aria-labelledby="guide-title">
-      <div class="section-heading"><div><h2 id="guide-title">Hướng dẫn cài IPA</h2><p>Các bước từ lúc tải tệp đến khi mở ứng dụng trên thiết bị.</p></div></div>
-      <div class="guide-grid">
-        <button class="guide-card" type="button" data-guide="install" aria-labelledby="install-card-title"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg><span><strong id="install-card-title">Cài IPA lên iPhone</strong><small>Chọn tệp, ký và kiểm tra ứng dụng sau khi cài.</small></span><span aria-hidden="true"><svg><use href="#i-up-right"/></svg></span></button>
-        <button class="guide-card" type="button" data-guide="certificate" aria-labelledby="certificate-card-title"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong id="certificate-card-title">Tìm hiểu chứng chỉ</strong><small>Cách chữ ký và hồ sơ thiết bị cho phép ứng dụng chạy.</small></span><span aria-hidden="true"><svg><use href="#i-up-right"/></svg></span></button>
-        <button class="guide-card" type="button" data-guide="help" aria-labelledby="help-card-title"><svg aria-hidden="true"><use href="#i-tool"/></svg><span><strong id="help-card-title">Xử lý lỗi cài đặt</strong><small>Kiểm tra phiên bản iOS, dung lượng và trạng thái ký.</small></span><span aria-hidden="true"><svg><use href="#i-up-right"/></svg></span></button>
-      </div>
-    </section>
-
-    <section class="shell recent guides-section library-recent" aria-labelledby="recent-title">
+    <section class="shell recent guides-section library-recent" aria-labelledby="recent-title" hidden>
       <div class="section-heading"><h2 id="recent-title">Mới trong kho</h2><a class="text-link small" href="#library">Xem tất cả <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <div id="recent-list" class="recent-list"></div>
     </section>
@@ -157,20 +144,6 @@
     <section class="shell guides-section" id="videos" aria-labelledby="videos-title" hidden>
       <div class="section-heading"><h2 id="videos-title">Video hướng dẫn</h2></div>
       <div id="video-list" class="guide-grid"></div>
-    </section>
-
-    <section class="shell faq-section" id="faq" aria-labelledby="faq-title">
-      <div>
-        <h2 id="faq-title">Câu hỏi thường gặp</h2>
-        <p>Giải đáp nhanh trước khi tải và cài ứng dụng iOS.</p>
-        <a class="text-link" href="#hub">Kênh hỗ trợ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div class="faq-list">
-        <details><summary>Tệp IPA dùng để làm gì?</summary><p>IPA là gói cài đặt ứng dụng iOS. Sau khi tải, bạn cần ký tệp bằng phương thức phù hợp trước khi cài lên thiết bị.</p></details>
-        <details><summary>Khi nào mình cần UDID?</summary><p>Một số phương thức ký cần đăng ký mã UDID của iPhone hoặc iPad. Hãy kiểm tra yêu cầu của công cụ ký trước khi bắt đầu.</p></details>
-        <details><summary>Vì sao tệp đã tải mà ứng dụng chưa xuất hiện?</summary><p>Tải tệp chỉ lưu IPA vào thiết bị. Hãy dùng công cụ ký và cài, rồi tìm ứng dụng trên màn hình chính hoặc trong Thư viện ứng dụng.</p></details>
-        <details><summary>Nếu ứng dụng vừa mở đã thoát thì sao?</summary><p>Kiểm tra phiên bản iOS yêu cầu và tình trạng chữ ký. Khi chữ ký hết hạn hoặc bị thu hồi, ứng dụng có thể cần được ký và cài lại.</p></details>
-      </div>
     </section>
 
     <section class="hub" id="hub" aria-labelledby="hub-title">
@@ -186,6 +159,34 @@
         </div>
       </div>
     </section>
+
+    <section class="shell terms-section" id="terms" aria-labelledby="terms-title" tabindex="-1">
+      <details class="terms-card">
+        <summary class="terms-summary"><h2 id="terms-title">Điều khoản sử dụng IPA miễn phí</h2></summary>
+        <div class="terms-content">
+          <p class="terms-intro">Các điều khoản áp dụng cho Zhengzhin. Liên kết tải có thể mở dịch vụ lưu trữ bên ngoài.</p>
+          <ol class="terms-list">
+            <li>
+              <h3>Miễn phí sử dụng</h3>
+              <p>Tệp IPA được cung cấp miễn phí. Bạn không phải trả phí để tải xuống, cài đặt hoặc sử dụng tệp IPA do chúng tôi cung cấp.</p>
+            </li>
+            <li>
+              <h3>Không quảng cáo, không vượt link</h3>
+              <p>Bạn có thể tải tệp IPA trực tiếp. Trang tải xuống không hiển thị quảng cáo và không yêu cầu bạn vượt link, xem quảng cáo hoặc hoàn thành nhiệm vụ để lấy liên kết tải.</p>
+            </li>
+            <li>
+              <h3>Tự nguyện sử dụng</h3>
+              <p>Bạn tự quyết định việc tải xuống, cài đặt và sử dụng tệp IPA. Bạn có trách nhiệm kiểm tra khả năng tương thích với thiết bị và sao lưu dữ liệu quan trọng trước khi cài đặt.</p>
+            </li>
+            <li>
+              <h3>Giới hạn trách nhiệm</h3>
+              <p>Tệp IPA được cung cấp theo hiện trạng. Chúng tôi không bảo đảm tệp IPA tương thích với mọi thiết bị hoặc hoạt động liên tục, không có lỗi. Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm đối với thiệt hại phát sinh từ việc tải xuống, cài đặt, sử dụng hoặc không thể sử dụng tệp IPA, bao gồm mất dữ liệu, lỗi thiết bị hoặc gián đoạn sử dụng.</p>
+            </li>
+          </ol>
+          <p class="terms-agreement">Khi tải xuống hoặc sử dụng tệp IPA, bạn xác nhận đã đọc và đồng ý với các điều khoản trên.</p>
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -195,10 +196,10 @@
         <p class="small">© 2026 Zhengzhin</p>
       </div>
       <nav class="footer-links" aria-label="Thư viện và tiện ích">
-        <a href="#library">Thư viện</a><a href="#tien-ich">Tiện ích iOS</a><a href="#guides">Hướng dẫn</a>
+        <a href="#library">Thư viện</a><a href="#tien-ich">Tiện ích iOS</a>
       </nav>
       <nav class="footer-links" aria-label="Thông tin và hỗ trợ">
-        <a href="#faq">Hỏi đáp</a><a href="#hub">Thông báo</a><a href="about.html">Về Trịnh Chiến</a>
+        <a href="#terms">Điều khoản sử dụng</a><a href="#hub">Thông báo</a><a href="about.html">Về Trịnh Chiến</a>
       </nav>
     </div>
   </footer>
