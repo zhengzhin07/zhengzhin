@@ -125,6 +125,7 @@ const library = $('#library');
 const libraryRecent = $('.library-recent');
 const libraryHash = '#library';
 const libraryDocument = performance.timeOrigin;
+const interactiveLibrary = Array.isArray(window.IPA_APPS);
 const appGrid = $('#app-grid');
 const catalogLabels = $('#catalog-labels');
 const searchInput = $('#search-input');
@@ -295,11 +296,13 @@ function setLibraryOpen(open) {
 }
 
 function openLibrary(focusTarget = library) {
-  // Only entries created by this page can reopen the library when going forward.
-  const state = { ...history.state, libraryDocument };
-  if (location.hash === libraryHash) history.replaceState(state, '', libraryHash);
-  else history.pushState(state, '', libraryHash);
   setLibraryOpen(true);
+  // Only entries created by this page can reopen the library when going forward.
+  try {
+    const state = { ...history.state, libraryDocument };
+    if (location.hash === libraryHash) history.replaceState(state, '', libraryHash);
+    else history.pushState(state, '', libraryHash);
+  } catch { /* Some local file viewers disallow changes to the browser history. */ }
   focusTarget.focus({ preventScroll: true });
   focusTarget.scrollIntoView({ block: focusTarget === library ? 'start' : 'center' });
 }
@@ -319,19 +322,24 @@ function consumeSectionRequest() {
 const terms = $('.terms-card');
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a[href="#library"], a[href="#terms"]');
+  const link = event.target.closest('a[href="#library"], a[href="#open-library"], a[href="#terms"]');
   if (!link) return;
   if (link.hash === '#terms') {
     terms.open = true;
     return;
   }
+  if (!interactiveLibrary) return;
   event.preventDefault();
   openLibrary();
 });
 window.addEventListener('popstate', syncLibraryLocation);
 window.addEventListener('hashchange', syncLibraryLocation);
 const requestedSection = consumeSectionRequest();
-if (requestedSection === '#open-library') openLibrary();
+if (interactiveLibrary) {
+  $('#library-actions').hidden = false;
+  $('.library-fallback').hidden = true;
+  if (requestedSection === '#open-library') openLibrary();
+}
 if (requestedSection === '#terms') terms.open = true;
 
 const dialog = $('#detail-dialog');
@@ -415,7 +423,7 @@ document.addEventListener('keydown', event => {
       menuButton.focus();
     }
   }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !dialog.open) {
+  if (interactiveLibrary && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !dialog.open) {
     event.preventDefault();
     openLibrary(searchInput);
   }

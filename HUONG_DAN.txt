@@ -2,8 +2,8 @@ ZHENGZHIN — KHO IPA CHO IPHONE
 
 Xem trên máy
 - Giải nén toàn bộ ZIP vào cùng một thư mục.
-- Dùng máy chủ tĩnh để xem website sau khi giải nén.
-- Nếu đã cài Python, mở terminal ở thư mục này và chạy python -m http.server 8000. Mở http://localhost:8000/.
+- Mở index.html bằng trình duyệt sau khi giải nén. Bấm Mở thư viện để xem danh sách và các nút tải, kể cả khi trình xem chặn JavaScript.
+- Để chạy qua máy chủ tĩnh, mở terminal ở thư mục này và chạy python -m http.server 8000. Mở http://localhost:8000/.
 
 Đăng lên GitHub Pages hoặc Netlify
 - Dùng thư mục chứa index.html làm thư mục công khai. Không cần bước build.
@@ -12,6 +12,7 @@ Xem trên máy
 
 Chỉnh nội dung
 - assets/catalog.js chứa cấu hình ZZ_SITE và danh sách IPA_APPS. Giữ ID của các mục cũ để người dùng tiếp tục thấy mục đã lưu trên cùng tên miền.
+- Sau khi sửa danh sách, chạy python tools/update_offline_library.py từ thư mục này để đồng bộ danh sách dùng khi trình xem chặn JavaScript.
 - assets/guides.js chứa nội dung hướng dẫn cài.
 - assets/site.css chứa màu, chữ và bố cục.
 - Ba bài nhạc có sẵn trong music/. Trình phát thử bật nhạc khi mở trang và tự chuyển bài khi phát hết. Nếu trình duyệt yêu cầu tương tác, nhạc sẽ bắt đầu ở lần bấm đầu tiên.
