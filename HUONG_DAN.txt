@@ -1,21 +1,18 @@
-Dev_Zhengzhin PRO MAX v2
-Giai nen va tai index.html len GitHub Pages hoac Netlify.
-Giu nguyen du lieu va lien ket trong website goc. Khong sao chep file tu NS MOD.
+ZHENGZHIN — KHO IPA CHO IPHONE
 
-CACH SUA NOI DUNG (mo index.html bang trinh soan thao, tim "zz-config"):
-- urgent: dong chay ngang dau trang (de trong = an)
-- socials: them YouTube / TikTok / Discord
-- announcements: thong bao (co the kem nut Sao chep)
-- videos: video huong dan (de trong = an muc Video)
-- newDays: so ngay hien nhan MOI
+Xem trên máy
+- Giải nén toàn bộ ZIP vào cùng một thư mục.
+- Dùng máy chủ tĩnh để xem website sau khi giải nén.
+- Nếu đã cài Python, mở terminal ở thư mục này và chạy python -m http.server 8000. Mở http://localhost:8000/.
 
-Them ung dung: sua danh sach window.IPA_APPS (co ghi chu mau ngay trong file).
-So lieu thong ke tinh tu danh sach ung dung that. Khong co so gia.
+Đăng lên GitHub Pages hoặc Netlify
+- Dùng thư mục chứa index.html làm thư mục công khai. Không cần bước build.
+- Tải lên cả assets/, icons/, music/, tools/ và wallpapers/ để web tìm đúng tệp.
+- about.html là trang giới thiệu. robots.txt và sitemap.xml dùng địa chỉ GitHub Pages của dự án. Cập nhật chúng và thẻ canonical nếu chuyển tên miền.
 
-Da them 6 file TXT trong tools/: Claude, Ar Gemini, DeepSeek VV, ChatGPT, Gemini, Grok (cre: An danh).
-
-
-MỤC HÌNH NỀN (TENDIES): 4 file gốc nằm trong wallpapers/, 4 ảnh xem trước .webp. Black NotGyro ghép hai ảnh đã gửi thành một preview. Để tải trực tiếp qua GitHub Pages, upload toàn bộ thư mục wallpapers cùng index.html.
-
-CAP NHAT 30/10: 4 file Tendies duoc thay link tai MediaFire; ZIP chi giu anh xem truoc.
-6 muc AI TXT co icon tuong ung: ChatGPT, DeepSeek, Gemini (2 muc), Claude; Grok co icon rieng.
+Chỉnh nội dung
+- assets/catalog.js chứa cấu hình ZZ_SITE và danh sách IPA_APPS. Giữ ID của các mục cũ để người dùng tiếp tục thấy mục đã lưu trên cùng tên miền.
+- assets/guides.js chứa nội dung hướng dẫn cài.
+- assets/site.css chứa màu, chữ và bố cục.
+- Ba bài nhạc có sẵn trong music/. Trình phát thử bật nhạc khi mở trang và tự chuyển bài khi phát hết. Nếu trình duyệt yêu cầu tương tác, nhạc sẽ bắt đầu ở lần bấm đầu tiên.
+- Trợ lý dùng dữ liệu sẵn có khi ZZ_SITE.ai.endpoint để trống. Nếu có Worker riêng, xem ai-worker/AI_HUONG_DAN.txt để cấu hình.

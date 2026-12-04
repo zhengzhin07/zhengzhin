@@ -1,0 +1,263 @@
+// ===== CẤU HÌNH TRANG — chỉ cần sửa ở đây =====
+// Mọi mục để trống sẽ tự ẩn hoặc hiện thông báo mặc định. Không có số liệu giả.
+window.ZZ_SITE = {
+  newDays: 7,   // ứng dụng có "date" trong vòng 7 ngày sẽ có nhãn MỚI
+  urgent: '',   // dòng chạy ngang đầu trang (thông báo khẩn); để trống = ẩn
+  socials: [
+    { label: 'Telegram @Zhengzhinn', url: 'https://t.me/Zhengzhinn', icon: 'telegram' }
+    // , { label: 'YouTube', url: 'https://youtube.com/@tenkenh' }
+    // , { label: 'TikTok', url: 'https://tiktok.com/@tenkenh' }
+  ],
+  announcements: [
+    // { title: 'Cập nhật 24/10', text: 'Nội dung thông báo...', date: '24/10/2026', copy: 'CHUOI-CAN-SAO-CHEP' }
+  ],
+  videos: [
+    // { title: 'Cách cài IPA', desc: 'Xem video hướng dẫn', url: 'https://...' }
+  ],
+  // Trợ lý AI hỗ trợ khách hàng. endpoint để trống = trả lời nhanh bằng dữ liệu trong web (không cần server).
+  // Điền URL Cloudflare Worker (xem ai-worker/AI_HUONG_DAN.txt) để dùng AI thật. enabled:false = tắt hẳn.
+  ai: {
+    enabled: true,
+    endpoint: '',   // vd: 'https://zhengzhin-ai.TENBAN.workers.dev'
+    name: 'Trợ lý Zhengzhin',
+    telegram: 'https://t.me/zhengzhin'
+  }
+};
+
+// Danh mục tải xuống. Giữ ID cũ để giữ các mục đã lưu.
+window.IPA_APPS = [
+  {
+    "id": "whitegram-ipa",
+    "name": "Whitegram",
+    "category": "IPA Apps",
+    "version": "IPA",
+    "description": "Đây là mod Telegram chức năng rất nhiều nên bạn hãy tự trải nghiệm nhé.",
+    "icon": "icons/whitegram.webp",
+    "url": "https://mega.nz/file/oUwmkYxb#1LJ92Z_DKi5ko6npLYWk4LBPBWRGEHXoFHiW2LU75Wg",
+    "languagePackUrl": "https://mega.nz/file/1AAzVDbb#_Rmmph2yC1bU4G2oSEdryUgENyW98W3GPjxwyvB0bHQ",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-12-04"
+  },
+  {
+    "id": "photobook-ipa",
+    "name": "Photobook",
+    "category": "IPA Apps",
+    "version": "IPA",
+    "description": "Tải về để có trải nghiệm tốt hơn.",
+    "icon": "icons/photobook.webp",
+    "url": "https://mega.nz/file/sUIliQpb#kOMHQwWlUA1QfJCT96W5yRdkRrzhK7ZFSutH2ZBvbog",
+    "filename": "Photobook.ipa",
+    "typeLabel": "Ứng dụng ảnh",
+    "date": "2026-11-02",
+    "credit": "Huy Nguyen"
+  },
+  {
+    "id": "instagram-plus",
+    "name": "Instagram Plus",
+    "category": "IPA Apps",
+    "version": "Pro",
+    "description": "Bổ sung các chức năng Pro, nổi bật là xem story, chống thu hồi tin nhắn và nhiều tính năng khác.",
+    "icon": "icons/instagram-plus.webp",
+    "url": "https://mega.nz/file/lR41iSRS#jCbxHYZ12kQ-00dW_7Xc4V9RLe43owBQowj8O25cQHI",
+    "filename": "Instagram_Plus.ipa",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-11-02"
+  },
+  {
+    "id": "facebook-plus",
+    "name": "Facebook Plus",
+    "category": "IPA Apps",
+    "version": "Plus",
+    "description": "Bổ sung chức năng Plus, nổi bật là xem story ẩn danh cùng nhiều tính năng khác.",
+    "icon": "icons/facebook-plus.webp",
+    "url": "https://mega.nz/file/oBpwRJqb#8xEhvsZDAWr-4Pd5wF_e8VmEDruaqdJJ4LmeHshpXko",
+    "filename": "Facebook_Plus.ipa",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-11-02"
+  },
+  {
+    "id": "3105-v2-mediafire",
+    "name": "3105",
+    "category": "IPA Apps",
+    "version": "2.0",
+    "description": "Đa chức năng: chỉnh sửa tệp, tùy chỉnh giao diện, mod skin game và các tiện ích chỉnh sửa trò chơi.",
+    "icon": "icons/3105-fox.png",
+    "url": "https://mega.nz/file/BBZl1K4B#eejFyhi54MzFaOZeDMel-tdpudB1VuIyCVm8BaZz-CE",
+    "filename": "3105-2.0-unsigned.ipa",
+    "typeLabel": "Ứng dụng iOS",
+    "date": "2026-10-30",
+    "credit": "Yangjiii"
+  },
+  {
+    "id": "aircard-ios-131",
+    "name": "AirCard iOS",
+    "category": "IPA Apps",
+    "version": "1.3.1",
+    "description": "Thay hình nền động, tùy chỉnh theme và mật mã trên màn hình khóa; tùy chỉnh hình ảnh thẻ trong Apple Pay.",
+    "icon": "icons/aircard.png",
+    "url": "https://mega.nz/file/BJoT1B5J#pKIU2SCp2xKJiMt286eLP5McVDK07m5R4x9rHT_S-dk",
+    "filename": "AirCard-iOS_1.3.1.ipa",
+    "typeLabel": "Tùy chỉnh iOS",
+    "date": "2026-10-30",
+    "credit": "IOS VN"
+  },
+  {
+    "id": "gtok-25",
+    "name": "TikTok (gtok)",
+    "category": "IPA Apps",
+    "version": "2.5",
+    "description": "TikTok VIP ProMax với nhiều tiện ích; nổi bật là xem hồ sơ và story ở chế độ ẩn danh.",
+    "icon": "icons/gtok.webp",
+    "url": "https://mega.nz/file/AYAVBQzZ#k6VOOyTKnqqgb59GIT_H1crS11yU6hv3R-9GRSA3jeg",
+    "filename": "gtok_2.5-LC.ipa",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-10-30",
+    "credit": ""
+  },
+  {
+    "id": "lcsign-ipa",
+    "name": "LCSign",
+    "category": "IPA Apps",
+    "version": "IPA",
+    "description": "Ký các ứng dụng iOS từ bên thứ ba không được phân phối qua App Store.",
+    "icon": "icons/lcsign.png",
+    "url": "https://mega.nz/file/5NYkkZTS#hD_GrMV454dwvniLylTNLAv2mOCNSVeOfhoPHhHebCk",
+    "filename": "LCSign.ipa",
+    "typeLabel": "Công cụ ký IPA",
+    "date": "2026-10-30",
+    "credit": "IOS VN"
+  },
+  {
+    "id": "locket-full-khung-caption",
+    "name": "Locket Full Khung",
+    "category": "IPA Apps",
+    "version": "Full Khung · Caption",
+    "description": "Quay video 60 giây, hỗ trợ hiển thị full khung và khung viền đẹp mắt.",
+    "icon": "icons/locket.webp",
+    "url": "https://mega.nz/file/FNQQQDDI#bEZfRFCFBRH4zkVmbCQK7F8yAE_CQaTh2C8xyMoYXO8",
+    "filename": "Locket_Full_Khung_Caption_Khung2.ipa",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-11-01",
+    "credit": "Zhengzhin"
+  },
+  {
+    "id": "spotify-vitrine-beta13",
+    "name": "Spotify Evee",
+    "category": "IPA Apps",
+    "version": "IPA",
+    "description": "Phiên bản được giới thiệu với các tính năng Premium và nhiều tiện ích bổ sung so với ứng dụng gốc.",
+    "icon": "icons/spotify.png",
+    "url": "https://mega.nz/file/8M4S0DbC#IC2tdMFpbi6-OM1irL4vGDvRxpDU7-2IcYDG1cdHimA",
+    "typeLabel": "Âm nhạc",
+    "date": "2026-10-30",
+    "credit": "IOS VN"
+  },
+  {
+    "id": "youtube-21394",
+    "name": "YouTube",
+    "category": "IPA Apps",
+    "version": "21.39.4",
+    "description": "Phiên bản được giới thiệu với các tính năng tương tự YouTube Premium.",
+    "icon": "icons/youtube.webp",
+    "url": "https://mega.nz/file/sMYBRQza#pR3I5iktzsqwb8CLkPqE3RNkw-pvj90G3T2b_MXULNw",
+    "filename": "YouTube_21.39.4_1791007099.ipa",
+    "typeLabel": "Video",
+    "date": "2026-10-30",
+    "credit": "IOS VN"
+  },
+  {
+    "id": "tool-remoteconfig",
+    "name": "RemoteConfig",
+    "category": "Công cụ",
+    "version": "3105",
+    "description": "Tệp patch dành cho ứng dụng 3105, được giới thiệu để hỗ trợ sử dụng các tính năng Pro của ứng dụng tương ứng.",
+    "credit": "Yangjiii",
+    "icon": "icons/tool-patch.webp",
+    "url": "tools/RemoteConfig.3105",
+    "filename": "RemoteConfig.3105",
+    "typeLabel": "Tệp .3105",
+    "date": "2026-10-30"
+  },
+  {
+    "id": "tool-hypic-pro",
+    "name": "Hypic Pro",
+    "category": "Công cụ",
+    "version": "3105",
+    "description": "Tệp patch dành cho ứng dụng 3105, được giới thiệu để hỗ trợ sử dụng các tính năng Pro của ứng dụng tương ứng.",
+    "credit": "Yangjiii",
+    "icon": "icons/tool-patch.webp",
+    "url": "tools/Hypic Pro.3105",
+    "filename": "Hypic Pro.3105",
+    "typeLabel": "Tệp .3105",
+    "date": "2026-10-30"
+  },
+  {
+    "id": "tool-capcut-pro",
+    "name": "CapCut Pro",
+    "category": "Công cụ",
+    "version": "3105",
+    "description": "Tệp patch dành cho ứng dụng 3105, được giới thiệu để hỗ trợ sử dụng các tính năng Pro của ứng dụng tương ứng.",
+    "credit": "Yangjiii",
+    "icon": "icons/tool-patch.webp",
+    "url": "tools/CapcutPro.3105",
+    "filename": "CapcutPro.3105",
+    "typeLabel": "Tệp .3105",
+    "date": "2026-10-30"
+  },
+  {
+    "id": "wallpaper-lin-chuxue",
+    "name": "Lin Chuxue",
+    "category": "Hình nền (Tendies)",
+    "version": "Tendies",
+    "description": "Bộ hình nền tùy chỉnh màn hình khóa và màn hình chính. Ảnh xem trước được ghép theo đúng bộ.",
+    "icon": "wallpapers/Lin_Chuxue.webp",
+    "preview": "wallpapers/Lin_Chuxue.webp",
+    "url": "https://www.mediafire.com/file/f28j6ci5fgso7ig/Lin_Chuxue.tendies/file",
+    "filename": "Lin_Chuxue.tendies",
+    "typeLabel": "Hình nền .tendies",
+    "date": "2026-10-30",
+    "credit": "Denrindz"
+  },
+  {
+    "id": "wallpaper-soy-milk-2",
+    "name": "Soy Milk 2",
+    "category": "Hình nền (Tendies)",
+    "version": "Tendies",
+    "description": "Bộ hình nền tùy chỉnh màn hình khóa và màn hình chính. Ảnh xem trước được ghép theo đúng bộ.",
+    "icon": "wallpapers/soy_milk_2.webp",
+    "preview": "wallpapers/soy_milk_2.webp",
+    "url": "https://www.mediafire.com/file/tkgryxyi015vxdi/soy_milk_2.tendies/file",
+    "filename": "soy_milk_2.tendies",
+    "typeLabel": "Hình nền .tendies",
+    "date": "2026-10-30",
+    "credit": "Denrindz"
+  },
+  {
+    "id": "wallpaper-black-notgyro",
+    "name": "Black NotGyro",
+    "category": "Hình nền (Tendies)",
+    "version": "Tendies",
+    "description": "Bộ hình nền tùy chỉnh màn hình khóa và màn hình chính. Ảnh xem trước được ghép theo đúng bộ.",
+    "icon": "wallpapers/Black_NotGyro.webp",
+    "preview": "wallpapers/Black_NotGyro.webp",
+    "url": "https://www.mediafire.com/file/6xdwb157lwb7gag/Black_NotGyro.tendies/file",
+    "filename": "Black_NotGyro.tendies",
+    "typeLabel": "Hình nền .tendies",
+    "date": "2026-10-30",
+    "credit": "Denrindz"
+  },
+  {
+    "id": "wallpaper-blue-sky-couple-with-roses",
+    "name": "Blue Sky Couple with Roses",
+    "category": "Hình nền (Tendies)",
+    "version": "Tendies",
+    "description": "Bộ hình nền tùy chỉnh màn hình khóa và màn hình chính. Ảnh xem trước được ghép theo đúng bộ.",
+    "icon": "wallpapers/Blue-Sky-Couple-with-Roses.webp",
+    "preview": "wallpapers/Blue-Sky-Couple-with-Roses.webp",
+    "url": "https://www.mediafire.com/file/26xxl2y75qoq4lj/Blue-Sky-Couple-with-Roses.tendies/file",
+    "filename": "Blue-Sky-Couple-with-Roses.tendies",
+    "typeLabel": "Hình nền .tendies",
+    "date": "2026-10-30",
+    "credit": "Denrindz"
+  }
+];
