@@ -93,14 +93,13 @@ p { color: var(--muted); }
 
 .notice-bar { min-height: 36px; display: grid; align-items: center; color: var(--muted); background: #e6eefb; border-bottom: 1px solid var(--line); font-size: .83rem; }
 .notice-inner { display: grid; justify-items: center; padding-block: 6px; text-align: center; }
-.notice-inner a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; text-underline-offset: .2em; }
-.notice-inner a:hover { text-decoration: underline; }
-.notice-inner svg { width: 15px; height: 15px; }
+#urgent-text { color: var(--ink); }
 #urgent { color: var(--ink); }
 
 .site-header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
 .masthead { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 67px; gap: 15px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; font-size: 1.13rem; font-weight: 750; letter-spacing: -.046em; white-space: nowrap; }
+.brand-avatar { flex: none; border-radius: 7px; }
 .wordmark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: var(--accent); color: #fff; font: 400 1.31rem/1 var(--pixel); letter-spacing: 0; }
 .site-nav { display: flex; gap: clamp(13px, 2.1vw, 28px); align-items: center; }
 .site-nav a, .header-button { color: var(--ink); font-size: .87rem; font-weight: 600; }
@@ -157,8 +156,8 @@ p { color: var(--muted); }
 .text-link span { color: var(--accent); }
 .overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin-block: 16px 25px; gap: 8px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 19px; }
-.section-heading h2, .faq-section h2 { font-size: clamp(1.9rem, 3.9vw, 2.9rem); font-weight: 750; letter-spacing: -.056em; }
-.section-heading p, .faq-section h2 + p { margin-top: 6px; }
+.section-heading h2 { font-size: clamp(1.9rem, 3.9vw, 2.9rem); font-weight: 750; letter-spacing: -.056em; }
+.section-heading p { margin-top: 6px; }
 .recent .text-link { color: var(--accent); white-space: nowrap; }
 .recent .text-link svg { width: 15px; height: 15px; }
 .recent-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -177,10 +176,6 @@ p { color: var(--muted); }
 .quick-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; background: var(--accent-light); border-radius: 7px; color: var(--accent); }
 .quick-icon svg { width: 18px; height: 18px; }
 .external-mark { margin-left: auto; color: var(--accent); }
-
-#library:not(:target),
-.library-recent { display: none; }
-#library:target ~ .library-recent { display: block; }
 
 .catalog-section { background: var(--deep); border-block: 1px solid var(--line); padding-block: clamp(27px, 4.2vw, 55px); }
 .catalog-heading { justify-content: center; text-align: center; margin-bottom: 25px; }
@@ -249,17 +244,22 @@ select { min-height: 44px; width: 100%; max-width: 100%; border: 1px solid var(-
 .guide-card svg, .guide-card > span:last-child { color: var(--accent); }
 .guide-card strong { line-height: 1.35; }
 .guide-card small { display: block; color: var(--muted); margin-top: 4px; }
-.faq-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr); align-items: start; gap: clamp(16px, 5vw, 64px); padding-block: clamp(40px, 6vw, 75px); }
-.faq-section .text-link { color: var(--accent); margin-top: 14px; }
-.faq-section .text-link svg { width: 16px; height: 16px; }
-.faq-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.faq-list details + details { border-top: 1px solid var(--line); }
-.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; font-weight: 580; padding: 11px 14px; min-height: 46px; }
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary:hover { color: var(--accent); }
-.faq-list summary::after { content: "+"; font: 1.05rem var(--mono); color: var(--accent); }
-.faq-list details[open] summary::after { content: "−"; }
-.faq-list p { padding: 0 14px 12px; font-size: .89rem; }
+.terms-section { padding-block: clamp(25px, 5vw, 57px); }
+.terms-card { --terms-inset: clamp(17px, 4vw, 37px); max-width: 840px; margin-inline: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.terms-summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: clamp(15px, 3vw, 23px) var(--terms-inset); border-radius: var(--radius); list-style: none; cursor: pointer; }
+.terms-summary::-webkit-details-marker { display: none; }
+.terms-summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 3px 4px 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.terms-card[open] .terms-summary::after { transform: translateY(4px) rotate(225deg); }
+.terms-summary:hover { color: var(--accent); }
+.terms-summary h2 { font-size: clamp(1.22rem, 2.6vw, 1.8rem); }
+.terms-content { padding: 0 var(--terms-inset) var(--terms-inset); }
+.terms-intro { margin-bottom: 16px; }
+.terms-list { display: grid; gap: 14px; margin: 0; padding-left: 1.5em; }
+.terms-list li { padding-left: 3px; }
+.terms-list li::marker { color: var(--accent); font-weight: 700; }
+.terms-list h3 { font-size: 1rem; }
+.terms-list p { margin-top: 5px; }
+.terms-agreement { margin-top: 20px; padding: 11px 13px; border-radius: 7px; color: var(--ink); background: var(--accent-light); }
 .hub { padding-block: clamp(24px, 4.3vw, 50px); background: var(--deep); border-top: 1px solid var(--line); }
 .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .announcements, .community { padding: clamp(15px, 3vw, 24px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -360,7 +360,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .app-card { grid-template-columns: minmax(0, 1fr) max-content; grid-template-areas: "name actions" "description description"; gap: 8px 10px; }
   .app-card p { padding-left: 53px; }
   .is-gallery .app-card p { padding-left: 0; }
-  .hub-grid, .faq-section, .about-columns { grid-template-columns: 1fr; }
+  .hub-grid, .about-columns { grid-template-columns: 1fr; }
   .guide-grid { grid-template-columns: 1fr; }
   .guide-card { min-height: 63px; }
   .about-hero { grid-template-columns: 1fr; }

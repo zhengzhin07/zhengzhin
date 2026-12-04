@@ -122,6 +122,9 @@ function renderRecent() {
 }
 
 const library = $('#library');
+const libraryRecent = $('.library-recent');
+const libraryHash = '#library';
+const libraryDocument = performance.timeOrigin;
 const appGrid = $('#app-grid');
 const catalogLabels = $('#catalog-labels');
 const searchInput = $('#search-input');
@@ -281,16 +284,55 @@ $('#reset-filters').addEventListener('click', () => {
   searchInput.focus();
 });
 
-function initializeLibrary() {
-  if (libraryReady || !library.matches(':target')) return;
+function setLibraryOpen(open) {
+  library.hidden = !open;
+  libraryRecent.hidden = !open;
+  if (!open || libraryReady) return;
   libraryReady = true;
   updateFavorites();
   render();
   renderRecent();
 }
-window.addEventListener('hashchange', initializeLibrary);
-window.addEventListener('load', initializeLibrary, { once: true });
-initializeLibrary();
+
+function openLibrary(focusTarget = library) {
+  // Only entries created by this page can reopen the library when going forward.
+  const state = { ...history.state, libraryDocument };
+  if (location.hash === libraryHash) history.replaceState(state, '', libraryHash);
+  else history.pushState(state, '', libraryHash);
+  setLibraryOpen(true);
+  focusTarget.focus({ preventScroll: true });
+  focusTarget.scrollIntoView({ block: focusTarget === library ? 'start' : 'center' });
+}
+
+function syncLibraryLocation() {
+  setLibraryOpen(location.hash === libraryHash && history.state?.libraryDocument === libraryDocument);
+}
+
+function consumeSectionRequest() {
+  try {
+    const destination = sessionStorage.getItem('zhengzhin-section-request');
+    sessionStorage.removeItem('zhengzhin-section-request');
+    return destination === location.href ? location.hash : '';
+  } catch { return ''; }
+}
+
+const terms = $('.terms-card');
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href="#library"], a[href="#terms"]');
+  if (!link) return;
+  if (link.hash === '#terms') {
+    terms.open = true;
+    return;
+  }
+  event.preventDefault();
+  openLibrary();
+});
+window.addEventListener('popstate', syncLibraryLocation);
+window.addEventListener('hashchange', syncLibraryLocation);
+const requestedSection = consumeSectionRequest();
+if (requestedSection === '#open-library') openLibrary();
+if (requestedSection === '#terms') terms.open = true;
 
 const dialog = $('#detail-dialog');
 function showDialog(label, content) {
@@ -309,21 +351,19 @@ function openApp(app) {
   ].filter(([, value]) => value);
   const download = downloadAttributes(app);
   const languagePack = safeUrl(app.languagePackUrl);
+  const gameData = safeUrl(app.gameDataUrl);
   showDialog(categoryLabels[app.group], `
     ${preview ? `<img class="detail-preview" src="${escapeText(preview)}" alt="Xem trước bộ hình nền ${escapeText(app.name)}">` : ''}
     <div class="detail-heading">${wallpaper ? '' : appImage(app, 58, 'detail-icon')}<h2 id="detail-title">${escapeText(app.name)}</h2></div>
     ${app.description ? `<p>${escapeText(app.description)}</p>` : ''}
     <dl class="detail-meta">${fields.map(([name, value]) => `<dt>${name}</dt><dd>${escapeText(value)}</dd>`).join('')}</dl>
     <div class="button-row">
-      ${download ? `<a class="button button-primary" ${download}>${languagePack ? 'Tải IPA' : 'Tải xuống'} ${icon('arrow-down')}</a>` : '<p>Liên kết tải chưa được cập nhật.</p>'}
+      ${download ? `<a class="button button-primary" ${download}>${languagePack || gameData ? 'Tải IPA' : 'Tải xuống'} ${icon('arrow-down')}</a>` : '<p>Liên kết tải chưa được cập nhật.</p>'}
       ${languagePack ? `<a class="button button-outline" href="${escapeText(languagePack)}" target="_blank" rel="noopener noreferrer">Tải tiếng Việt ${icon('arrow-down')}</a>` : ''}
+      ${gameData ? `<a class="button button-outline" href="${escapeText(gameData)}" target="_blank" rel="noopener noreferrer">Tải data game ${icon('arrow-down')}</a>` : ''}
     </div>
   `);
 }
-document.querySelectorAll('[data-guide]').forEach(button => button.addEventListener('click', () => {
-  const guide = guides[button.dataset.guide];
-  showDialog('Hướng dẫn', `<h2 id="detail-title">${guide.title}</h2>${guide.body}`);
-}));
 $('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
@@ -377,10 +417,7 @@ document.addEventListener('keydown', event => {
   }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !dialog.open) {
     event.preventDefault();
-    if (!library.matches(':target')) location.hash = library.id;
-    initializeLibrary();
-    searchInput.focus({ preventScroll: true });
-    searchInput.scrollIntoView({ block: 'center' });
+    openLibrary(searchInput);
   }
 });
 
@@ -496,8 +533,7 @@ window.addEventListener('load', () => {
 }, { once: true });
 
 if (String(site.urgent || '').trim()) {
-  $('#notice-default').hidden = true;
-  $('#urgent').textContent = site.urgent;
+  $('#urgent-text').textContent = site.urgent;
   $('#urgent').hidden = false;
 }
 const announcements = Array.isArray(site.announcements) ? site.announcements : [];
