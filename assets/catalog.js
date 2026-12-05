@@ -27,6 +27,31 @@ window.ZZ_SITE = {
 // Danh mục tải xuống. Giữ ID cũ để giữ các mục đã lưu.
 window.IPA_APPS = [
   {
+    "id": "3105-v23-beta1",
+    "name": "3105 Beta 2.3",
+    "category": "IPA Apps",
+    "version": "2.3 beta 1",
+    "description": "Phiên bản 3105 beta 2.3",
+    "icon": "icons/3105-fox.png",
+    "url": "https://www.mediafire.com/file/j9ir3s1rvse3ky9/3105-2.3-beta1-build17-20261126-unsigned.ipa/file",
+    "filename": "3105-2.3-beta1-build17-20261126-unsigned.ipa",
+    "typeLabel": "Ứng dụng iOS",
+    "date": "2026-12-04",
+    "credit": "Yangjiii"
+  },
+  {
+    "id": "gester-241",
+    "name": "Gester",
+    "category": "IPA Apps",
+    "version": "2.4.1",
+    "description": "Mở khóa các tính năng không có sẵn trên các mẫu iPhone đời cũ. Chỉ hỗ trợ iOS 27 trở lên.",
+    "icon": "icons/gester.jpg",
+    "url": "https://www.mediafire.com/file/h7kd5b3punfwdrl/Gester_2.4.1_1794305645.ipa/file",
+    "filename": "Gester_2.4.1_1794305645.ipa",
+    "typeLabel": "Tùy chỉnh iOS",
+    "date": "2026-12-04"
+  },
+  {
     "id": "gta-v-141",
     "name": "GTA V",
     "category": "Games",
