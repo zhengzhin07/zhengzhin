@@ -27,6 +27,29 @@ window.ZZ_SITE = {
 // Danh mục tải xuống. Giữ ID cũ để giữ các mục đã lưu.
 window.IPA_APPS = [
   {
+    "id": "messenger-589",
+    "name": "Messenger",
+    "category": "IPA Apps",
+    "version": "589.0.0",
+    "description": "Đây là bản Messenger đã được mod thêm nhiều chức năng không có trên app.",
+    "icon": "icons/messenger.jpg",
+    "url": "https://www.mediafire.com/file/f1m3ugshzku7ngx/Messenger_589.0.0_1796479458.ipa/file",
+    "filename": "Messenger_589.0.0_1796479458.ipa",
+    "typeLabel": "Mạng xã hội",
+    "date": "2026-12-06"
+  },
+  {
+    "id": "youtube-music-ipa",
+    "name": "YouTube Music",
+    "category": "IPA Apps",
+    "version": "IPA",
+    "description": "Ứng dụng nghe nhạc đã được crack, không quảng cáo…",
+    "icon": "icons/youtube-music.jpg",
+    "url": "https://drive.google.com/file/d/1HDB-tCmx_pf-L4zEb5BhGqTIPAUYsd9Q/view?usp=drivesdk",
+    "typeLabel": "Âm nhạc",
+    "date": "2026-12-06"
+  },
+  {
     "id": "3105-v23-beta1",
     "name": "3105 Beta 2.3",
     "category": "IPA Apps",
