@@ -3,4 +3,7 @@ exclude:
   - "*"
 include:
   - 404.html
-  - redirects
+  - legacy-home.html
+  - legacy-about.html
+  - legacy-ipa-hub.html
+  - legacy-iphone-preview.html
