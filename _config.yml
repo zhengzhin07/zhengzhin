@@ -1,5 +1,6 @@
-# Keep the library source in Git, but publish only the retirement page.
+# Publish redirects for old page URLs while leaving the original source in Git.
 exclude:
   - "*"
 include:
   - 404.html
+  - redirects
