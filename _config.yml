@@ -1,0 +1,5 @@
+# Keep the library source in Git, but publish only the retirement page.
+exclude:
+  - "*"
+include:
+  - 404.html
